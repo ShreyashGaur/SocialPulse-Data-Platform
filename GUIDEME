@@ -1,0 +1,122 @@
+SocialPulse – Social Media User Engagement Data Platform
+
+1. Project Overview
+SocialPulse is an end-to-end Data Engineering project built using Databricks, PySpark and Delta Lake.
+The objective is to ingest social media data, clean and transform it, and generate business-ready datasets for analytics.
+We use three datasets:
+Users – 1,000 records
+Posts – 500 records
+Engagements – 12,000 records
+
+2. Technology Used
+Databricks
+PySpark
+Python
+Apache Spark
+Delta Lake
+Unity Catalog
+SQL
+
+3. Project Architecture
+We follow Medallion Architecture:
+Source CSV Files → Bronze → Silver → Gold → Data Quality
+
+4. Phase-wise Implementation
+Phase 1 – Environment and Data Setup
+Created a Databricks workspace.
+Created a Unity Catalog catalog and schemas.
+Created a volume to store source CSV files.
+Uploaded users, posts and engagements datasets.
+
+Phase 2 – Bronze Layer: Data Ingestion
+Created three separate notebooks:
+01_bronze_users
+02_bronze_posts
+03_bronze_engagements
+Activities:
+Read CSV files from the volume.
+Added ingestion timestamp and source filename.
+Stored the raw data as Delta tables in the Bronze schema.
+Used overwrite mode to avoid duplicate records when rerunning the notebooks.
+
+Phase 3 – Silver Layer: Data Transformation
+
+Notebook: 04_silver_transformation
+
+Activities:
+
+Read data from Bronze tables.
+
+Handled null and invalid values.
+
+Cleaned and standardized columns.
+
+Removed duplicate records.
+
+Validated relationships between users, posts and engagements.
+
+Stored cleaned data as Delta tables in the Silver schema.
+
+Phase 4 – Gold Layer: Business Transformations
+Notebook: 05_gold_transformation
+Activities:
+Read data from Silver tables.
+Joined users, posts and engagements where required.
+Performed aggregations and calculations.
+Generated business-ready Gold tables.
+Created four Gold tables:
+gold_daily_active_users
+gold_platform_performance
+gold_content_performance
+gold_top_posts
+
+Phase 5 – Data Quality Framework
+Notebook: 06_data_quality
+Activities:
+Validated expected record counts.
+Checked null values.
+Checked duplicate records.
+Validated referential integrity.
+Checked data validity.
+Verified Gold tables.
+Generated and stored a consolidated Data Quality Report.
+
+Phase 6 – Workflow and Orchestration
+Planned activities:
+Create a Databricks Workflow.
+Execute the three Bronze notebooks in parallel.
+Run Silver after all Bronze tasks complete.
+Run Gold after Silver.
+Run Data Quality after Gold.
+Configure retries and daily scheduling.
+Monitor pipeline execution and failures.
+
+5. Final Project Flow
+          CSV Source Files
+                 |
+       ---------------------
+       |         |         |
+     Users     Posts   Engagements
+       |         |         |
+       ---------------------
+                 |
+           Bronze Layer
+                 |
+           Silver Layer
+                 |
+            Gold Layer
+                 |
+        Data Quality Checks
+                 |
+          Final Reporting
+
+6. Expected Outcome
+At the end of this project, we have built a batch data pipeline that:
+Ingests multiple source datasets.
+Stores raw data in Delta format.
+Cleans and transforms data using PySpark.
+Generates analytical Gold tables.
+Validates data quality.
+Is ready for workflow orchestration and scheduled execution.
+
+Note: The current pipeline uses full-refresh processing with overwrite mode. Incremental loading and CDC can be added as future enhancements.
